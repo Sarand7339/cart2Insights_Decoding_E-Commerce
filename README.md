@@ -1,3 +1,6 @@
+# cart2Insights_Decoding_E-Commerce
+An end-to-end e-commerce data analytics project using Python, Pandas, MySQL, SQL, and Streamlit to analyze sales performance, customer behavior, product trends, seller performance, delivery operations, and customer satisfaction through interactive dashboards.
+
 # Cart2Insights: Decoding E-Commerce Performance
 
 An end-to-end data analytics project on the Olist Brazilian e-commerce dataset. It covers about 100,000 orders from 2016 to 2018.
