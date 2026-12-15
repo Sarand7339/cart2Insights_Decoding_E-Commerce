@@ -1,6 +1,3 @@
-# cart2Insights_Decoding_E-Commerce
-An end-to-end e-commerce data analytics project using Python, Pandas, MySQL, SQL, and Streamlit to analyze sales performance, customer behavior, product trends, seller performance, delivery operations, and customer satisfaction through interactive dashboards.
-
 # Cart2Insights: Decoding E-Commerce Performance
 
 An end-to-end data analytics project on the Olist Brazilian e-commerce dataset. It covers about 100,000 orders from 2016 to 2018.
@@ -20,7 +17,12 @@ An e-commerce platform has data spread across many related tables: orders, custo
 
 ## Dataset
 
-There are 9 related tables (raw files are in `data/raw/`):
+Source: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle.
+
+- **Raw data is not in this repository** because the files are large. Download the 9 CSV files from Kaggle and put them in `data/raw/`. You only need them to re-run notebooks 01–03.
+- **Cleaned data is included** in `data/cleaned/` (output of notebook 03), so you can start from notebook 04 without downloading anything.
+
+There are 9 related tables:
 
 | Table | Description |
 |---|---|
@@ -39,8 +41,8 @@ There are 9 related tables (raw files are in `data/raw/`):
 ```
 Cart2Insights/
 ├── data/
-│   ├── raw/                  # original Olist CSV files
-│   └── cleaned/              # cleaned CSV files (output of notebook 03)
+│   ├── raw/                  # original Olist CSV files (download from Kaggle, not in git)
+│   └── cleaned/              # cleaned CSV files (output of notebook 03, in git)
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_data_quality_analysis.ipynb
@@ -54,9 +56,15 @@ Cart2Insights/
 │   ├── app.py                # dashboard
 │   ├── database.py           # MySQL connection
 │   ├── queries.py            # SQL queries used by the dashboard
-│   └── utils.py              # number formatting
+│   ├── utils.py              # number formatting
+│   └── .env.example          # template for database credentials (copy to .env)
+├── Cart2Insights _ Decoding E-Commerce Performance.docx   # project report
+├── requirements.txt          # Python packages with pinned versions
+├── .gitignore
 └── README.md
 ```
+
+All file paths in the notebooks are relative to the `notebooks/` folder (`Path.cwd().parent / "data" / ...`), so the project runs from any location once it is cloned.
 
 ## Approach
 
@@ -117,22 +125,33 @@ The dashboard queries use SELECT / WHERE / ORDER BY, GROUP BY / HAVING, joins, s
 
 ## How to run
 
-### 1. Requirements
+The commands below are for Windows (PowerShell). On macOS / Linux, use `source .venv/bin/activate` and `cp` instead of `copy`.
+
+### 1. Prerequisites
 
 - Python 3.12
-- MySQL 8
+- MySQL 8 (running locally, with a user that can create databases)
+- Git
 
+### 2. Get the code and install packages
+
+```powershell
+git clone https://github.com/Sarand7339/cart2Insights_Decoding_E-Commerce.git
+cd cart2Insights_Decoding_E-Commerce
+
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
 ```
-pip install pandas numpy matplotlib seaborn scipy mysql-connector-python python-dotenv streamlit
-```
-
-### 2. Database
-
-Run the notebooks in order (01 to 05). Notebook 04 creates the `cart2insights_db` database and loads the cleaned data into MySQL.
 
 ### 3. Database credentials
 
-Create a `.env` file inside the `streamlit/` folder:
+Copy the template and put your own MySQL details in it:
+
+```powershell
+copy streamlit\.env.example streamlit\.env
+notepad streamlit\.env
+```
 
 ```
 DB_HOST=localhost
@@ -142,14 +161,31 @@ DB_PASSWORD=your_password
 DB_NAME=cart2insights_db
 ```
 
-The `.env` file is listed in `.gitignore`, so it is never uploaded.
+The notebooks that use MySQL (04, 06, 07, 08) and the dashboard all read these values from `streamlit/.env`. The `.env` file is listed in `.gitignore`, so your password is never uploaded. Never type passwords directly in a notebook.
 
-### 4. Start the dashboard
+### 4. Run the notebooks
 
+```powershell
+jupyter notebook notebooks
 ```
+
+Run them in order, from top to bottom (**Kernel → Restart & Run All**):
+
+| Notebooks | Needs |
+|---|---|
+| 01–03 | Raw CSVs in `data/raw/` (optional: `data/cleaned/` is already included) |
+| 04 | MySQL + `streamlit/.env`. Creates `cart2insights_db`, the tables and keys, and loads `data/cleaned/` |
+| 05 | `data/cleaned/` only |
+| 06–08 | The MySQL database created by notebook 04 |
+
+### 5. Start the dashboard
+
+```powershell
 cd streamlit
 streamlit run app.py
 ```
+
+The dashboard opens at http://localhost:8501.
 
 ## Tools
 

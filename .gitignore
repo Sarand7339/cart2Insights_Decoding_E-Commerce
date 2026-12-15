@@ -16,3 +16,12 @@ venv/
 
 # IDE
 .vscode/
+
+#exclude this folder from git
+data/raw/
+
+# Old output folder for cleaned files (now saved to data/cleaned/)
+notebooks/cleaned/
+
+# Office lock files (created while a .docx is open)
+~$*
